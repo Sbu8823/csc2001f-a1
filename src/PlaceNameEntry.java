@@ -1,4 +1,4 @@
-public class PlaceNameEntry{
+public class PlaceNameEntry implements Comparable<PlaceNameEntry>{
     private String id;
     private String placeName;
     private String municipality;
@@ -32,5 +32,11 @@ public class PlaceNameEntry{
 
     public String getPopulation(){
         return population;
+    }
+    
+    
+    @Override
+    public int compareTo(PlaceNameEntry other){
+         return this.placeName.compareToIgnoreCase(other.placeName);
     }
 }

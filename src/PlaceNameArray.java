@@ -1,6 +1,7 @@
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.util.List;
 
 public class PlaceNameArray{
     private PlaceNameEntry[] places = new PlaceNameEntry[15000];
@@ -8,15 +9,15 @@ public class PlaceNameArray{
     private int comparisons;
     private int size;
 
-    public void loadFromFile() throws IOException{
-        BufferedReader reader = new BufferedReader(new FileReader("SAPlaceNames.csv"));
+    public void loadFromFile(int N) throws IOException{
+        BufferedReader reader = new BufferedReader(new FileReader("../data/SAPlaceNames.csv"));
         //int count = 0;// count tells us the number of objects stored in the array
         int index=0; //index is the index to be filled in the array
         reader.readLine();
-        while((line = reader.readLine()) !=null){
+        while((line = reader.readLine()) !=null && index<N){
             String[] parts = line.split(",");
 
-            boolean duplicate = false;
+            /*boolean duplicate = false;
             for (int i = 0; i< index;i++){
                 if( (parts[1]).equals((places[i]).getPlaceName()) ){
                     //places[index] = new PlaceNameEntry(parts[0],parts[1],parts[2],parts[3],parts[4]);
@@ -24,16 +25,22 @@ public class PlaceNameArray{
                     duplicate = true;
                     break;
                 }
-            }
+            }*/
+            
+            places[index] = new PlaceNameEntry(parts[0],parts[1],parts[2],parts[3],parts[4]);
+            
 
-            if (!duplicate){
+            /*if (!duplicate){
                 places[index] = new PlaceNameEntry(parts[0], parts[1], parts[2], parts[3], parts[4]);
                 index++;
-            }
+            }*/
+            
+            index++;
         }
         
         size = index;
         reader.close();
+        System.out.println("Loading file...");
     }
     
     
@@ -52,5 +59,14 @@ public class PlaceNameArray{
     
     public int getComparisons(){
       return comparisons;
+    }
+    
+    public void loadFromList(List<PlaceNameEntry> list){
+      places = new PlaceNameEntry[list.size()];
+      int index = 0;
+      for (PlaceNameEntry p: list){
+         places[index++] = p;
+      }
+      size = index;
     }
 }
